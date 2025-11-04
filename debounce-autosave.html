@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Debounce Auto Save</title>
+</head>
+<body>
+  <h2>Auto-Save Example</h2>
+  <textarea id="editor" rows="10" cols="50" placeholder="Start typing..."></textarea>
+  <p id="status">Status: Idle</p>
+
+  <script>
+    const textarea = document.getElementById('editor');
+    const status = document.getElementById('status');
+
+    // Debounce function
+    function debounce(fn, delay) {
+      let timeoutId;
+      return function (...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+    // Simulated save function
+    function autoSave(content) {
+      status.textContent = 'Status: Saving...';
+      // Simulate async save
+      setTimeout(() => {
+        console.log('Saved:', content);
+        status.textContent = 'Status: Saved!';
+      }, 500); // simulate network delay
+    }
+
+    const debouncedSave = debounce(() => {
+      autoSave(textarea.value);
+    }, 1000); // save 1 second after user stops typing
+
+    // Event listener
+    textarea.addEventListener('input', () => {
+      status.textContent = 'Status: Typing...';
+      debouncedSave();
+    });
+  </script>
+</body>
+</html>

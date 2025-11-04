@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Events Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      max-width: 300px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+    .log {
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      background: #f9f9f9;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Form Events Demo</h2>
+  <form id="myForm">
+    <label>Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+    <label>Country:</label>
+    <select id="country" name="country">
+      <option value="">Select Country</option>
+      <option value="india">India</option>
+      <option value="usa">USA</option>
+      <option value="uk">UK</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="log" id="log"></div>
+
+  <script>
+    const form = document.getElementById('myForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const countrySelect = document.getElementById('country');
+    const logDiv = document.getElementById('log');
+
+    function logEvent(eventName, value = '') {
+      logDiv.innerHTML += `<div><strong>${eventName}</strong> ${value}</div>`;
+      logDiv.scrollTop = logDiv.scrollHeight; // auto-scroll
+    }
+
+    // Form submit event
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // prevent actual form submit
+      logEvent('Form Submitted', `Name: ${nameInput.value}, Email: ${emailInput.value}, Country: ${countrySelect.value}`);
+    });
+
+    // Focus events
+    nameInput.addEventListener('focus', () => logEvent('Name Input Focused'));
+    emailInput.addEventListener('focus', () => logEvent('Email Input Focused'));
+
+    // Blur events
+    nameInput.addEventListener('blur', () => logEvent('Name Input Lost Focus'));
+    emailInput.addEventListener('blur', () => logEvent('Email Input Lost Focus'));
+
+    // Input event (fires on every keystroke)
+    nameInput.addEventListener('input', () => logEvent('Name Input Changed', nameInput.value));
+
+    // Change event (fires when input loses focus or select changes)
+    countrySelect.addEventListener('change', () => logEvent('Country Changed', countrySelect.value));
+  </script>
+
+</body>
+</html>

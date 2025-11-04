@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fetch API Example</title>
+  <style>
+    body{
+        text-align: center;
+    }
+    ul { list-style-type: none; padding: 0; color:red; }
+
+  </style>
+</head>
+<body>
+
+  <h1>Users List</h1>
+  <ul id="userList"></ul>
+
+  <script>
+    const url = 'https://jsonplaceholder.typicode.com/users';
+    fetch(url)
+      .then(response => response.json())  
+      .then(data => {
+        const userList = document.getElementById('userList');
+        data.forEach(user => {
+          const li = document.createElement('li');
+          li.textContent = `${user.name} (${user.email})`;
+          userList.appendChild(li);
+        });
+      })
+      .catch(error => {
+        console.error('Error fetching data:', error);
+      });
+  </script>
+
+</body>
+</html>

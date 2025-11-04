@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Throttle</title>
+</head>
+<body>
+    <div style="width: 2000px; height: 100px; background-color: greenyellow;"></div>
+      <p id="output"></p>
+    <script>
+        function Throttle(func,limit){
+            let call = 0;
+            return (...args) =>{
+                let now = Date.now();
+                if (now-call>= limit){
+                    call=now;
+                    func.apply(this,args);
+                }
+            };
+        }
+        function onscroll(){
+            console.log("event at", new Date().toLocalTimeStrinig());
+            
+        }
+        window.addEventListener("scroll",Throttle(onscroll, 2000));
+      
+        
+        function Throttle(func, limit) {
+            let call = 0;
+            return (...args) => {
+            let now = Date.now();
+            if (now - call >= limit) {
+                call = now;
+                func.apply(this, args);
+            }
+            };
+        }
+        function onscroll() {
+            document.getElementById("output").textContent = "event at " + new Date().toLocaleTimeString();
+        }
+        window.addEventListener("scroll", Throttle(onscroll, 2000));
+        </script>
+    </script>
+</body>
+</html>

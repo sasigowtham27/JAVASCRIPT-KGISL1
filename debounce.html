@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debounce</title>
+</head>
+<body>
+    <!-- <input type="email" name="email" id="email" placeholder="Enter your email" style="border: 2px red solid;">
+    <div id="content"></div> -->
+    <!-- <script>                                     1.search bar
+        function Debo(func, later){
+            let timer;
+            return function(...args){
+                clearTimeout(timer);
+                timer = setTimeout(() => func.apply(this,args),later)
+            };
+        }
+        const final = document.getElementById("content");
+        const eInput = document.getElementById("email");
+        function search(e){
+            final.textContent = `search for ${e.target.value}`;
+            eInput.style.color = "blue";
+        }
+        const deSearch = Debo(search,2000);
+        document.getElementById("email").addEventListener("input", deSearch);
+        eInput.addEventListener("input",(e) => {
+            eInput.style.color = "red";
+            deSearch(e);
+        });
+    </script> -->
+
+
+    <!--2.window resizing-->
+<h> check</h2>
+
+  <script>
+    // function debounce(func, later) {
+    //   let timeout;
+    //   return function (...args) {
+    //     clearTimeout(timeout);
+    //     timeout = setTimeout(() => {
+    //       func.apply(this, args);
+    //     }, later);
+    //   };
+    // }
+    // function resize() {
+    //   console.log("Resized");
+    // }
+    // window.addEventListener("resize", debounce(resize, 1000));
+
+
+    //adding width
+    // function debounce(func, later) {
+    //     let timeout;
+    //     return function (...args) {
+    //         clearTimeout(timeout);
+    //         timeout = setTimeout(() => {
+    //             func.apply(this, args);
+    //         }, later);
+    //     };
+    // }
+    // function resize() {
+    //     console.log("Resized");
+    //     console.log("Width:", window.innerWidth);
+    // }
+    // window.addEventListener("resize", debounce(resize, 1000));
+ 
+    </script>
+</body>
+</html>
